@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Founder's Story — Elysium Care™</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #faf6f0;
+    --warm-white: #fefcf8;
+    --gold: #c9a96e;
+    --gold-light: #e8d5b0;
+    --gold-pale: #f5edd8;
+    --deep: #1a1510;
+    --brown: #3d2e1e;
+    --mid: #6b5a45;
+    --soft: #9a8872;
+    --border: rgba(201,169,110,0.25);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--deep);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.4rem 4rem;
+    background: rgba(250,246,240,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 500;
+    color: var(--brown); text-decoration: none;
+  }
+  .logo span { color: var(--gold); }
+  .nav-back {
+    font-size: 0.82rem; letter-spacing: 0.08em;
+    color: var(--mid); text-decoration: none;
+    display: flex; align-items: center; gap: 0.5rem;
+    transition: color 0.2s;
+  }
+  .nav-back:hover { color: var(--gold); }
+
+  /* HERO */
+  .story-hero {
+    min-height: 80vh;
+    background: linear-gradient(160deg, #1a1510 0%, #2d1f0e 60%, #1a1510 100%);
+    display: flex; align-items: flex-end;
+    padding: 8rem 4rem 5rem;
+    position: relative; overflow: hidden;
+  }
+  .story-hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 80% 20%, rgba(201,169,110,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 70% at 10% 90%, rgba(201,169,110,0.05) 0%, transparent 50%);
+  }
+  .hero-content { max-width: 800px; position: relative; animation: fadeUp 1s ease both; }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+
+  .story-eyebrow {
+    display: inline-block;
+    font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(201,169,110,0.25);
+    padding: 0.35rem 1rem; border-radius: 100px;
+    margin-bottom: 2rem;
+  }
+  .story-hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 300; color: var(--gold-light);
+    line-height: 1.1; margin-bottom: 1.5rem;
+  }
+  .story-hero h1 em { font-style: italic; color: var(--gold); }
+  .story-hero p {
+    font-size: 1.05rem; line-height: 1.85;
+    color: rgba(255,255,255,0.45); font-weight: 300;
+    max-width: 580px; margin-bottom: 2.5rem;
+  }
+  .story-scroll-hint {
+    font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: rgba(255,255,255,0.2);
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .scroll-line {
+    width: 40px; height: 1px;
+    background: rgba(255,255,255,0.15);
+  }
+
+  /* CONTENT */
+  .story-body {
+    max-width: 760px; margin: 0 auto;
+    padding: 6rem 2rem;
+  }
+
+  .chapter {
+    margin-bottom: 5rem;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .chapter-label {
+    font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .chapter-label::after {
+    content: '';
+    flex: 1; height: 1px;
+    background: var(--border);
+  }
+
+  .chapter h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 400; color: var(--brown);
+    line-height: 1.2; margin-bottom: 1.8rem;
+  }
+  .chapter h2 em { font-style: italic; color: var(--gold); }
+
+  .story-text {
+    font-size: 1rem; line-height: 2;
+    color: var(--mid); font-weight: 300;
+    margin-bottom: 1.4rem;
+  }
+  .story-text strong { color: var(--brown); font-weight: 500; }
+
+  .story-pullquote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.3rem, 2.5vw, 1.75rem);
+    font-weight: 300; font-style: italic;
+    color: var(--brown); line-height: 1.5;
+    border-left: 2px solid var(--gold);
+    padding: 1rem 0 1rem 2rem;
+    margin: 3rem 0;
+  }
+
+  .pain-cards {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1rem; margin: 3rem 0;
+  }
+  .pain-card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.8rem 1.4rem;
+    text-align: center;
+  }
+  .pain-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem; font-weight: 300;
+    color: var(--gold-light); line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .pain-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem; font-weight: 500;
+    color: var(--brown); margin-bottom: 0.5rem;
+  }
+  .pain-desc { font-size: 0.78rem; color: var(--soft); line-height: 1.6; }
+
+  .survival-timeline {
+    margin: 3rem 0;
+    border-left: 2px solid var(--border);
+    padding-left: 2.5rem;
+  }
+  .timeline-item {
+    position: relative; padding-bottom: 2.5rem;
+  }
+  .timeline-item:last-child { padding-bottom: 0; }
+  .timeline-dot {
+    position: absolute; left: -2.85rem; top: 0.25rem;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--cream);
+    box-shadow: 0 0 0 3px var(--border);
+  }
+  .timeline-phase {
+    font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.4rem;
+  }
+  .timeline-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; font-weight: 500;
+    color: var(--brown); margin-bottom: 0.5rem;
+  }
+  .timeline-text { font-size: 0.88rem; color: var(--mid); line-height: 1.75; font-weight: 300; }
+
+  .mission-block {
+    background: var(--brown);
+    border-radius: 20px; padding: 3.5rem;
+    margin: 4rem 0;
+    text-align: center;
+  }
+  .mission-block h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 400;
+    color: var(--gold-light); margin-bottom: 1rem;
+  }
+  .mission-block h3 em { font-style: italic; color: var(--gold); }
+  .mission-block p { font-size: 0.92rem; line-height: 1.9; color: rgba(255,255,255,0.45); font-weight: 300; max-width: 520px; margin: 0 auto 2rem; }
+
+  .heart-message {
+    background: var(--gold-pale);
+    border: 1px solid var(--border);
+    border-radius: 16px; padding: 2.5rem;
+    margin: 3rem 0;
+    text-align: center;
+  }
+  .heart-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .heart-message h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 400;
+    color: var(--brown); margin-bottom: 0.8rem;
+  }
+  .heart-message p { font-size: 0.9rem; line-height: 1.85; color: var(--mid); font-weight: 300; }
+  .heart-message strong { color: var(--brown); font-weight: 500; }
+
+  .cta-strip {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 20px; padding: 3rem;
+    text-align: center; margin-top: 4rem;
+  }
+  .cta-strip h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; color: var(--brown); margin-bottom: 0.6rem;
+  }
+  .cta-strip p { font-size: 0.88rem; color: var(--mid); margin-bottom: 1.8rem; line-height: 1.7; }
+  .btn-primary {
+    background: var(--gold); color: var(--deep);
+    padding: 0.9rem 2.2rem; border-radius: 100px;
+    text-decoration: none; font-size: 0.9rem; font-weight: 500;
+    display: inline-block; transition: all 0.25s; letter-spacing: 0.03em;
+  }
+  .btn-primary:hover { background: var(--brown); color: var(--gold-light); }
+
+  /* FOOTER */
+  .page-footer {
+    background: var(--deep); color: rgba(255,255,255,0.3);
+    padding: 2.5rem 4rem; text-align: center;
+    font-size: 0.78rem; line-height: 1.7;
+  }
+  .page-footer a { color: var(--gold); text-decoration: none; }
+
+  @media (max-width: 700px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .story-hero { padding: 7rem 1.5rem 4rem; }
+    .story-body { padding: 4rem 1.5rem; }
+    .pain-cards { grid-template-columns: 1fr; }
+    .mission-block { padding: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="elysium-care.html" class="logo">Elysium <span>Care™</span></a>
+  <a href="elysium-care.html" class="nav-back">← Back to Home</a>
+</nav>
+
+<!-- HERO -->
+<div class="story-hero">
+  <div class="hero-content">
+    <div class="story-eyebrow">The Founder's Story</div>
+    <h1>Three times I lost<br>everything. <em>This</em> is<br>what I built from the ruins.</h1>
+    <p>This is not a polished corporate story. This is the truth — the grief, the silence, the shame, the survival — and the mission that was born from it all.</p>
+    <div class="story-scroll-hint"><span class="scroll-line"></span> Scroll to read</div>
+  </div>
+</div>
+
+<!-- BODY -->
+<div class="story-body">
+
+  <!-- CHAPTER 1 -->
+  <div class="chapter">
+    <div class="chapter-label">Chapter One</div>
+    <h2>The day my world<br>went <em>completely silent.</em></h2>
+    <p class="story-text">There are moments in life that divide everything into before and after. For me, losing the love of my life was that moment. The person who made everything make sense — their laughter, their presence, the way mornings felt different with them in it. Gone.</p>
+    <p class="story-text">I am not going to dress this up. <strong>Grief is not a journey with clear stages and a clean ending.</strong> It is a room you live inside. Some days the walls are close and dark. Other days you almost forget it is there — until something small reminds you, and the floor disappears again.</p>
+    <p class="story-text">I tried to keep moving. I focused on work. I told myself that staying busy was the same as healing. It wasn't. I was just carrying the weight quietly, the way you do when no one around you knows how to hold it with you.</p>
+    <div class="story-pullquote">"I had no one to talk to who truly understood. In my culture, in my world, grief is something you carry privately. Crying is weakness. Moving on is strength. I was neither."</div>
+    <p class="story-text">What I needed — desperately, urgently — was simply someone who would listen. Not fix. Not advise. Not tell me it would be okay. Just sit with me in the truth of how hard it was. That person did not exist in my life at the time. And that absence planted a seed that would grow into everything you see here.</p>
+  </div>
+
+  <!-- THE THREE SETBACKS -->
+  <div class="chapter">
+    <div class="chapter-label">The Weight I Carried</div>
+    <h2>Three <em>devastating</em> losses.<br>One life. One person.</h2>
+    <p class="story-text">If the loss of my love was the first blow, what followed made sure I would not recover quickly. Life did not pause to let me grieve. It kept moving — and it hit again.</p>
+
+    <div class="pain-cards">
+      <div class="pain-card">
+        <div class="pain-number">01</div>
+        <div class="pain-title">The Love of My Life</div>
+        <div class="pain-desc">The person I loved most in this world. The loss that made everything else meaningless for a long time.</div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-number">02</div>
+        <div class="pain-title">$100,000 — Gone</div>
+        <div class="pain-desc">Every dollar of family savings. Lost in a sophisticated cryptocurrency scam. The safety net for people I loved — destroyed.</div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-number">03</div>
+        <div class="pain-title">Years of Silence</div>
+        <div class="pain-desc">The third setback was the loneliest — carrying both losses in silence, with nowhere safe to speak and no one who wouldn't judge.</div>
+      </div>
+    </div>
+
+    <p class="story-text"><strong>Over $100,000.</strong> My family's entire savings. The money that was supposed to protect the people I loved from hardship — gone in a cryptocurrency scam that was so sophisticated, so convincing, so deliberately designed to exploit grief and isolation and hope, that I never saw it coming.</p>
+    <p class="story-text">I want to say something clearly, to anyone who has experienced this: <strong>I was not foolish. I was not greedy. I was grieving, isolated, and I trusted someone who was a professional at making themselves trustworthy.</strong> These scammers are not amateurs. They are skilled manipulators who study your vulnerabilities and use them against you. They found mine at the worst possible moment.</p>
+    <div class="story-pullquote">"I didn't lose that money because I was stupid. I lost it because I was human — grieving, vulnerable, and someone deliberately exploited that."</div>
+    <p class="story-text">And then — the silence. Because how do you tell your family you lost everything? How do you explain to people who are grieving alongside you that the financial safety you were supposed to protect is gone? I couldn't. I absorbed it alone. <strong>The guilt. The shame. The questions I asked myself at 3am. The years I cried without telling a single person why.</strong></p>
+  </div>
+
+  <!-- THE SILENCE -->
+  <div class="chapter">
+    <div class="chapter-label">Chapter Three</div>
+    <h2>The years no one<br>talks about — <em>the silence.</em></h2>
+    <p class="story-text">In many parts of the world — in many families, many cultures — there is no language for what I was experiencing. Mental health support is not free. Therapy is not normalized. And admitting that you are struggling is seen as a burden on others, or worse, a weakness in yourself.</p>
+    <p class="story-text">So I did what millions of people do: I kept going. I woke up every morning and functioned. I answered messages. I made decisions. I smiled when I needed to smile. And underneath all of it, I was carrying something so heavy that some days I genuinely did not know how I would make it to the next one.</p>
+    <p class="story-text"><strong>There was family pressure.</strong> The unspoken expectation to recover faster, to be stronger, to stop mourning. <strong>There was guilt</strong> — for the money, for the grief, for not being able to protect the people who depended on me. And there was the particular cruelty of feeling ashamed about a scam — as if being deceived by a criminal was somehow a personal failure.</p>
+
+    <div class="survival-timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-phase">The First Months</div>
+        <div class="timeline-title">Functioning through the fog</div>
+        <div class="timeline-text">Keeping going outwardly while barely surviving inwardly. No one knew the full picture. The silence was its own kind of suffering.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-phase">The Long Middle</div>
+        <div class="timeline-title">Years of carrying it alone</div>
+        <div class="timeline-text">The grief did not end. Neither did the guilt. But slowly, something else began to grow alongside the pain — a question: what if I could make sure others didn't have to do this alone?</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-phase">The Turning Point</div>
+        <div class="timeline-title">Finding purpose in the pain</div>
+        <div class="timeline-text">I could not change what happened to me. But I could change what happened to others. The mission began to form — not as a business idea, but as a personal vow.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-phase">Today</div>
+        <div class="timeline-title">Elysium Care — built from survival</div>
+        <div class="timeline-text">Every feature of this service exists because I needed it and it didn't exist. Every policy reflects what I wish someone had done for me.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- THE MISSION -->
+  <div class="chapter">
+    <div class="chapter-label">Why Elysium Care Exists</div>
+    <h2>I survived. I built this<br>so <em>you don't have to</em><br>do it alone.</h2>
+    <p class="story-text">Elysium Care is not a company I started because I saw a market opportunity. <strong>It is a response to real, lived suffering</strong> — mine, and the millions of people who experience exactly this and have nowhere to go.</p>
+    <p class="story-text">Seniors are the most targeted victims of scams in the world. And when it happens to them, the shame is often worse — because the world is quick to call them naive, or slow, or too trusting. As if being trusting is a flaw. As if having a beautiful, open heart is something to be ashamed of.</p>
+    <p class="story-text"><strong>It is not.</strong> Being deceived is not stupidity. It is what happens when a caring, open human being meets a skilled, professional manipulator. The shame belongs entirely to the criminal. Not to the person who trusted.</p>
+
+    <div class="mission-block">
+      <h3>Our Promise to Every <em>Survivor</em></h3>
+      <p>You are not stupid. You are not weak. You were deceived because of your beautiful, trusting heart — and that heart is worth protecting, not condemning. Whatever you've lost, you still deserve to be loved, heard, and connected. That is what we are here for.</p>
+      <a href="elysium-care.html#recovery" class="btn-primary">Learn About Free Recovery Support</a>
+    </div>
+
+    <p class="story-text">The free scam recovery support we offer exists because I know what it feels like to have nowhere to go. No therapist. No hotline. No friend who understands. Just you, alone, with the weight of what happened — and the shame of not knowing how to talk about it.</p>
+    <p class="story-text">That stops here. <strong>Anyone who has experienced scam-related loss can reach out to us for free emotional stabilization support.</strong> No questions that make you feel worse. No judgment. No cost. Just a human being who has been through it, who understands, and who will sit with you in the truth of what happened — and help you find your way back to yourself.</p>
+  </div>
+
+  <!-- CLOSING HEART MESSAGE -->
+  <div class="heart-message">
+    <div class="heart-icon">💛</div>
+    <h3>To you, wherever you are in your pain</h3>
+    <p>If you are reading this and you have been scammed — or you know someone who has — please know this: <strong>what happened is not a reflection of your worth, your intelligence, or your value as a human being.</strong> You were targeted because you are kind. Because you trusted. Because you believed the best in people. Those are beautiful qualities. They were exploited by someone who deserves the shame — not you.</p>
+    <p style="margin-top:1rem;">You survived. And if you haven't fully survived yet — if you are still in the middle of it — <strong>we are here. Reach out. You do not have to carry this alone.</strong></p>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-strip">
+    <h3>Begin your loved one's care journey</h3>
+    <p>Whether you are a senior looking for connection, a family seeking protection for someone you love, or a scam survivor looking for support — Elysium Care is here for all of you.</p>
+    <a href="elysium-care.html#contact" class="btn-primary">Get in Touch Today</a>
+  </div>
+
+</div>
+
+<div class="page-footer">
+  <p>© 2025 <a href="elysium-care.html">Elysium Care™</a> — Built from real pain. Driven by real purpose.</p>
+  <p style="margin-top:0.5rem;">Not a medical, legal, or financial advisory service. Companionship, community, and emotional support only.</p>
+</div>
+
+<script>
+  // Staggered fade-in for chapters
+  const chapters = document.querySelectorAll('.chapter, .heart-message, .cta-strip');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  chapters.forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(25px)';
+    el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+    obs.observe(el);
+  });
+
+  // Timeline dots
+  document.querySelectorAll('.pain-card, .timeline-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(15px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    obs.observe(el);
+  });
+</script>
+</body>
+</html>
